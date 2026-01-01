@@ -52,4 +52,13 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Role::class);
     }
+
+    public function getRoleAttribute()
+    {
+        return match($this->role_id) {
+            1 => 'admin',
+            2 => 'seller',
+        
+        };
+    }
 }

@@ -4,7 +4,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class AdminLoginResource extends JsonResource
+class LoginResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
@@ -12,8 +12,8 @@ class AdminLoginResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
-            'role' => $this->role->role_name ?? null,
-            'token' => $this->token ?? null, // token attached dynamically
+            'role' => $this->getRoleAttribute(),
+            'token' => $this->token ?? null,
         ];
     }
 }
